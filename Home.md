@@ -10,3 +10,5 @@ Die Admin Zugangsdaten zum MainServer werden erstmalig in den `/config/credentia
 Anschließend können mit diesem Admin Account weitere User-Accounts angelegt werden.
 
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/Main-User-UI.png)
+
+Hier wird ebenfalls definiert welcher User im CMS auf bestimmte Ressourcen zugreifen darf.
