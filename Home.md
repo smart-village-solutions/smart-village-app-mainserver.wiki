@@ -13,3 +13,5 @@ Eine Neuanmeldung ist nur über den Administrator möglich.
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/Main-User-UI.png)
 
 Hier wird ebenfalls definiert welcher User im CMS auf bestimmte Ressourcen zugreifen darf.
+
+Ein angemeldeter User kann anschließend seine Applications verwalten. Das Verfahre basiert auf dem [OAuth2 Prinzip](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application)
