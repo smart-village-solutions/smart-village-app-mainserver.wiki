@@ -8,6 +8,7 @@ Als API wird ein [GraphQL Server](https://github.com/ikuseiGmbH/smart-village-ap
 
 Die Admin Zugangsdaten zum MainServer werden erstmalig in den `/config/credentials.yml` hinterlegt.
 Anschließend können mit diesem Admin Account weitere User-Accounts angelegt werden.
+Eine Neuanmeldung ist nur über den Administrator möglich.
 
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/Main-User-UI.png)
 
