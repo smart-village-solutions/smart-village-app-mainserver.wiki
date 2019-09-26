@@ -5,3 +5,8 @@ Als API wird ein [GraphQL Server](https://github.com/ikuseiGmbH/smart-village-ap
 ![Services Schema](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/image.png)
 
 Über die API laufen von verschiedenen Datenlieferanten Einträge ein. Diese werden hier validiert, eventuell emigriert und bereinigt und anschließend für die Frontend App (iOS/Android) zur Verfügung gestellt.
+
+Die Admin Zugangsdaten zum MainServer werden erstmalig in den `/config/credentials.yml` hinterlegt.
+Anschließend können mit diesem Admin Account weitere User-Accounts angelegt werden.
+
+![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/Main-User-UI.png)
