@@ -19,3 +19,13 @@ Hier wird ebenfalls definiert welcher User im CMS auf bestimmte Ressourcen zugre
 Ein angemeldeter User kann anschließend seine Applications verwalten. Das Verfahre basiert auf dem [OAuth2 Prinzip](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application)
 
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/main-apps.png)
+
+## Static Content
+Es gibt Inhalte in der FrontendApp, die nicht aus einer Externen Quelle kommen, aber dennoch über den MainServer konfigurierbar sind. Diese Inhalte werden ebenfalls über die GraphQL API zur Verfügung gestellt.
+Zur Verwaltung dieser Inhalte gibt es die `StaticContents`.
+
+![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/main-static-index.png)
+
+Diese können entweder HTML Daten enthalten zur Darstellung von Statischen Seiten wie bsp. der "Über Uns" Seite. Es können aber auch Config Dateien sein in Form von JSON Daten, die Einstellungen zur App oder Navigation enthalten.
+
+![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/main-static-edit.png)
