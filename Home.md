@@ -6,6 +6,7 @@ Als API wird ein [GraphQL Server](https://github.com/ikuseiGmbH/smart-village-ap
 
 Über die API laufen von verschiedenen Datenlieferanten Einträge ein. Diese werden hier validiert, eventuell emigriert und bereinigt und anschließend für die Frontend App (iOS/Android) zur Verfügung gestellt.
 
+## Zugangsdaten
 Die Admin Zugangsdaten zum MainServer werden erstmalig in den `/config/credentials.yml` hinterlegt.
 Anschließend können mit diesem Admin Account weitere User-Accounts angelegt werden.
 Eine Neuanmeldung ist nur über den Administrator möglich.
@@ -14,6 +15,7 @@ Eine Neuanmeldung ist nur über den Administrator möglich.
 
 Hier wird ebenfalls definiert welcher User im CMS auf bestimmte Ressourcen zugreifen darf.
 
+## Applications, OAuth
 Ein angemeldeter User kann anschließend seine Applications verwalten. Das Verfahre basiert auf dem [OAuth2 Prinzip](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application)
 
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/main-apps.png)
