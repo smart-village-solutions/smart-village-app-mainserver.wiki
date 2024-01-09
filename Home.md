@@ -1,31 +1,31 @@
-Der zentrale Server, der Daten über eine API Empfangen und Senden kann.
+Central Server for Data Reception and Transmission through an API.
 
-Als API wird ein [GraphQL Server](https://github.com/ikuseiGmbH/smart-village-app/wiki/Api) verwendet.
+A [GraphQL Server](https://github.com/ikuseiGmbH/smart-village-app/wiki/Api) is used as the API.
 
 ![Services Schema](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/image.png)
 
-Über die API laufen von verschiedenen Datenlieferanten Einträge ein. Diese werden hier validiert, eventuell emigriert und bereinigt und anschließend für die Frontend App (iOS/Android) zur Verfügung gestellt.
+The API receives entries from various data providers. These entries are validated, potentially migrated and cleaned, and then made available for the frontend app (iOS/Android).
 
-## Zugangsdaten
-Die Admin Zugangsdaten zum MainServer werden erstmalig in den `/config/credentials.yml` hinterlegt.
-Anschließend können mit diesem Admin Account weitere User-Accounts angelegt werden.
-Eine Neuanmeldung ist nur über den Administrator möglich.
+## Access Data
+The admin access data for the MainServer are initially stored in the `/config/credentials.yml`.
+Subsequently, additional user accounts can be created with this admin account.
+New registrations are only possible through the administrator.
 
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/Main-User-UI.png)
 
-Hier wird ebenfalls definiert welcher User im CMS auf bestimmte Ressourcen zugreifen darf.
+Here, it is also defined which user in the CMS can access certain resources.
 
 ## Applications, OAuth
-Ein angemeldeter User kann anschließend seine Applications verwalten. Das Verfahre basiert auf dem [OAuth2 Prinzip](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application)
+A registered user can then manage their applications. The procedure is based on the [OAuth2 principle](https://github.com/ikuseiGmbH/smart-village-app/wiki/Authentifizierung-einer-Application).
 
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/main-apps.png)
 
 ## Static Content
-Es gibt Inhalte in der FrontendApp, die nicht aus einer Externen Quelle kommen, aber dennoch über den MainServer konfigurierbar sind. Diese Inhalte werden ebenfalls über die GraphQL API zur Verfügung gestellt.
-Zur Verwaltung dieser Inhalte gibt es die `StaticContents`.
+There are contents in the frontend app that do not come from an external source but are still configurable via the MainServer. These contents are also made available through the GraphQL API.
+For managing these contents, there are `StaticContents`.
 
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/main-static-index.png)
 
-Diese können entweder HTML Daten enthalten zur Darstellung von Statischen Seiten wie bsp. der "Über Uns" Seite. Es können aber auch Config Dateien sein in Form von JSON Daten, die Einstellungen zur App oder Navigation enthalten.
+These can either contain HTML data for displaying static pages such as the "About Us" page, or they can be config files in the form of JSON data containing settings for the app or navigation.
 
 ![Admin-UI](https://raw.githubusercontent.com/ikuseiGmbH/smart-village-app/master/wiki_src/main-static-edit.png)
