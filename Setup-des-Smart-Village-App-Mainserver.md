@@ -1,4 +1,4 @@
-Diese Anleitung beschreibt, wie die Smart Village App Backend-Logik auf einem eigenen Server betrieben werden kann. Grundlage ist ein von uns bereitgestelltes **Docker-Setup**, das alle erforderlichen Dienste automatisch startet und aktuell hält.
+Diese Anleitung beschreibt, wie die Smart Village App Backend-Logik mit Unterstützung der Smart Village Solutions SVS GmbH auf einem eigenen Server betrieben werden kann. Grundlage ist ein von uns bereitgestelltes **Docker-Setup**, das alle erforderlichen Dienste automatisch startet und aktuell hält.
 
 ---
 
@@ -14,6 +14,7 @@ Der Server sollte folgende Voraussetzungen erfüllen:
 | Zugriff          | SSH-Zugriff mit Root- oder Sudo-Rechten    |
 | Speicherplatz    | min. 100 GB freier Speicher                 |
 | RAM              | ab 12 GB empfohlen                          |
+| vCPU              | ab 4 empfohlen                          |
 
 ### Software
 
@@ -31,7 +32,7 @@ Wir liefern:
 
 - Eine vorgefertigte `docker-compose.yml`
 - Eine `.env`-Datei mit konfigurierbaren Variablen
-- Optional: ein Bash-Skript zur automatisierten Erstinstallation
+- Ein Bash-Skript zur automatisierten Erstinstallation
 - Zugriff auf unsere Docker-Images über unsere Registry
 
 ---
@@ -49,14 +50,6 @@ apt install -y git curl docker.io docker-compose-plugin
 systemctl enable docker
 systemctl start docker
 
-# Optional: Neuen Benutzer anlegen und absichern
-adduser smartvillage
-usermod -aG sudo smartvillage
-usermod -aG docker smartvillage
-
-# Danach ggf. als Benutzer 'smartvillage' neu einloggen
-ssh smartvillage@<server-ip>
-
 # Schritt 1: Repository klonen oder Paket entpacken
 git clone https://github.com/smart-village-solutions/sva-docker-setup.git
 cd sva-docker-setup
@@ -64,18 +57,21 @@ cd sva-docker-setup
 # Schritt 2: Umgebungsvariablen konfigurieren
 cp .env.example .env
 nano .env
+# Die hier einzufügenden Daten erhalten Sie auf einem verschlüsselten Kanal. 
 
 # Schritt 3: Dienste starten
-docker compose up -d
-
+docker compose up -d 
+```
 ---
 
 Ab diesem Punkt übernimmt das von uns bereitgestellte Docker-Setup automatisch den vollständigen Betrieb der Smart Village App Backend-Logik:
 
 - Die definierten Container (z. B. Backend, Datenbank, Admin-UI) werden durch das `docker-compose.yml` automatisch gestartet und im laufenden Betrieb verwaltet.
-- Über den optional eingebundenen **Watchtower**-Container werden **regelmäßig Updates geprüft** und bei Bedarf neue Versionen der Docker-Images automatisch eingespielt – ganz ohne manuelle Eingriffe.
+- Über den eingebundenen **Watchtower**-Container werden **regelmäßig Updates geprüft** und bei Bedarf neue Versionen der Docker-Images automatisch eingespielt – ganz ohne manuelle Eingriffe.
 - Falls vereinbart, übernehmen wir zusätzlich die **Überwachung des Systems** (z. B. Verfügbarkeit, Logs, Auslastung) und stehen bei Fragen oder Problemen jederzeit zur Verfügung.
 
 Damit bleibt der technische Aufwand für den Betrieb auf Kundenseite minimal – bei gleichzeitig maximaler Kontrolle und Aktualität des Systems.
+
+Alternative Setups sind nach Absprache möglich. 
 
 
