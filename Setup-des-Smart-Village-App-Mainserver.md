@@ -32,7 +32,6 @@ Wir liefern:
 
 - Eine vorgefertigte `docker-compose.yml`
 - Eine `.env`-Datei mit konfigurierbaren Variablen
-- Ein Bash-Skript zur automatisierten Erstinstallation
 - Zugriff auf unsere Docker-Images über unsere Registry
 
 ---
@@ -67,7 +66,6 @@ docker compose up -d
 Ab diesem Punkt übernimmt das von uns bereitgestellte Docker-Setup automatisch den vollständigen Betrieb der Smart Village App Backend-Logik:
 
 - Die definierten Container (z. B. Backend, Datenbank, Admin-UI) werden durch das `docker-compose.yml` automatisch gestartet und im laufenden Betrieb verwaltet.
-- Über den eingebundenen **Watchtower**-Container werden **regelmäßig Updates geprüft** und bei Bedarf neue Versionen der Docker-Images automatisch eingespielt – ganz ohne manuelle Eingriffe.
 - Falls vereinbart, übernehmen wir zusätzlich die **Überwachung des Systems** (z. B. Verfügbarkeit, Logs, Auslastung) und stehen bei Fragen oder Problemen jederzeit zur Verfügung.
 
 Damit bleibt der technische Aufwand für den Betrieb auf Kundenseite minimal – bei gleichzeitig maximaler Kontrolle und Aktualität des Systems.
