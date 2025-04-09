@@ -24,6 +24,20 @@ Der Server sollte folgende Voraussetzungen erfüllen:
 | Docker Compose   | v2.x (z. B. `docker compose`) |
 | Optionale Tools  | `curl`, `git`             |
 
+
+### Netzwerk- und DNS-Anforderungen
+
+Damit wir das System einrichten und unter einer Domain betreiben können, benötigen wir zudem folgende Voraussetzungen und Informationen:
+
+*Statische öffentliche IP-Adresse des Servers*
+Diese IP-Adresse muss dauerhaft erreichbar sein. Sie wird benötigt, um die Domain korrekt auf den Server zu verweisen.
+
+*Domain mit Wildcard-Subdomain*
+Eine eigene Domain (z. B. app-name.de), die auf die Server-IP zeigt, sowie ein Wildcard-DNS-Eintrag (*.app-name.de) müssen eingerichtet sein. So können wir z. B. Dienste wie admin.app-name.de oder api.app-name.de korrekt erreichbar machen.
+
+*Offene Ports 80 und 443 (HTTP/HTTPS)*
+Diese Ports müssen ggf. in den Server-Firewall freigegeben sein, damit der Reverse Proxy Anfragen empfangen und SSL-Zertifikate über Let's Encrypt verwalten kann.
+
 ---
 
 ## 🚀 Bereitstellung durch uns
