@@ -271,6 +271,8 @@ Ein Reverse Proxy wie **Traefik** wird benötigt, um Domains auf die Dienste wei
 - Traefik-Labels korrekt setzen.
 - Ports 80 und 443 offen halten.
 
+---
+
 ## 🔄 Hinweise zu Updates und Redeployments
 
 Wenn neue Versionen der App oder einzelner Services veröffentlicht werden, können Sie diese ganz einfach durch ein Pull der aktuellen Images und ein anschließendes Redeployment aktivieren:
