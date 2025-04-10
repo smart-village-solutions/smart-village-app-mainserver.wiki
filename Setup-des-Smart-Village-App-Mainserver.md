@@ -1,89 +1,218 @@
+# Smart Village App – Anleitung zur Serverinstallation
+
 Diese Anleitung beschreibt, wie die Smart Village App Backend-Logik mit Unterstützung der Smart Village Solutions SVS GmbH auf einem eigenen Server betrieben werden kann. Grundlage ist ein von uns bereitgestelltes **Docker-Setup**, das alle erforderlichen Dienste automatisch startet und aktuell hält.
 
 ---
 
 ## ✅ Voraussetzungen
 
-Der Server sollte folgende Voraussetzungen erfüllen:
-
 ### Systemanforderungen
 
-| Komponente       | Empfehlung                                 |
-|------------------|--------------------------------------------|
-| Betriebssystem   | Ubuntu 22.04 LTS oder vergleichbares Linux |
-| Zugriff          | SSH-Zugriff mit Root- oder Sudo-Rechten    |
-| Speicherplatz    | min. 100 GB freier Speicher                 |
-| RAM              | ab 12 GB empfohlen                          |
-| vCPU              | ab 4 empfohlen                          |
+| Komponente     | Empfehlung                                 |
+|----------------|--------------------------------------------|
+| Betriebssystem | Ubuntu 22.04 LTS oder vergleichbares Linux |
+| Zugriff        | SSH-Zugriff mit Root- oder Sudo-Rechten    |
+| Speicherplatz  | min. 100 GB freier Speicher                |
+| RAM            | ab 12 GB empfohlen                         |
+| vCPU           | ab 4 empfohlen                             |
 
 ### Software
 
-| Software         | Version / Info            |
-|------------------|---------------------------|
-| Docker           | ≥ 20.10.x                 |
-| Docker Compose   | v2.x (z. B. `docker compose`) |
-| Optionale Tools  | `curl`, `git`             |
-
+| Software        | Version / Info              |
+|-----------------|-----------------------------|
+| Docker          | ≥ 20.10.x                   |
+| Docker Compose  | v2.x (z. B. `docker compose`) |
+| Optionale Tools | `curl`, `git`               |
 
 ### Netzwerk- und DNS-Anforderungen
 
-Damit wir das System einrichten und unter einer Domain betreiben können, benötigen wir zudem folgende Voraussetzungen und Informationen:
+- **Statische öffentliche IP-Adresse des Servers**  
+  Diese IP-Adresse muss dauerhaft erreichbar sein.
 
-*Statische öffentliche IP-Adresse des Servers*
-Diese IP-Adresse muss dauerhaft erreichbar sein. Sie wird benötigt, um die Domain korrekt auf den Server zu verweisen.
+- **Domain mit Wildcard-Subdomain**  
+  Beispiel: `*.your_community_name.smart-village.app`
 
-*Domain mit Wildcard-Subdomain*
-Eine eigene Domain (z. B. app-name.de), die auf die Server-IP zeigt, sowie ein Wildcard-DNS-Eintrag (*.app-name.de) müssen eingerichtet sein. So können wir z. B. Dienste wie admin.app-name.de oder api.app-name.de korrekt erreichbar machen.
+- **Offene Ports 80 und 443 (HTTP/HTTPS)**  
+  Für den Zugriff per Browser und für automatische SSL-Zertifikate.
 
-*Offene Ports 80 und 443 (HTTP/HTTPS)*
-Diese Ports müssen ggf. in den Server-Firewall freigegeben sein, damit der Reverse Proxy Anfragen empfangen und SSL-Zertifikate über Let's Encrypt verwalten kann.
+---
+
+## 🔧 Schritt-für-Schritt: Bereitstellung in Kurzform
+
+1. **System vorbereiten**  
+   Linux-Server mit Docker & Docker Compose installieren und Ports 80/443 öffnen.
+
+2. **Netzwerk & Domain einrichten**  
+   Eigene Domain inkl. Wildcard-Subdomain auf die statische IP zeigen lassen.
+
+3. **Dateien übertragen**  
+   `docker-compose.yml` und `.env` auf den Server kopieren.
+
+4. **Umgebung konfigurieren**  
+   `.env`-Datei mit den bereitgestellten Werten füllen.
+
+5. **Dienste starten**  
+   Im Projektverzeichnis: `docker compose up -d`
+
+6. **Reverse Proxy sicherstellen**  
+   z. B. mit Traefik (außerhalb der docker-compose-Datei).
+
+7. **Fertig!**  
+   Die App läuft und ist erreichbar.
 
 ---
 
 ## 🚀 Bereitstellung durch uns
 
-Wir liefern:
-
-- Eine vorgefertigte `docker-compose.yml`
-- Eine `.env`-Datei mit konfigurierbaren Variablen
-- Zugriff auf unsere Docker-Images über unsere Registry
+- Vorbereitete `docker-compose.yml`
+- Beispiel-`.env`-Datei
+- Zugang zu unseren Docker-Images
 
 ---
 
 ## ⚙️ Beispiel-Setup
 
----
-
 ```bash
-# Schritt 0: System aktualisieren und benötigte Pakete installieren
 apt update && apt upgrade -y
 apt install -y git curl docker.io docker-compose-plugin
 
-# Docker aktivieren und beim Systemstart automatisch starten
 systemctl enable docker
 systemctl start docker
 
-# Schritt 1: Repository klonen oder Paket entpacken
-git clone https://github.com/smart-village-solutions/sva-docker-setup.git
-cd sva-docker-setup
-
-# Schritt 2: Umgebungsvariablen konfigurieren
-cp .env.example .env
+# Projektdateien übertragen (z. B. per scp)
 nano .env
-# Die hier einzufügenden Daten erhalten Sie auf einem verschlüsselten Kanal. 
 
-# Schritt 3: Dienste starten
-docker compose up -d 
+docker compose up -d
 ```
+
 ---
 
-Ab diesem Punkt übernimmt das von uns bereitgestellte Docker-Setup automatisch den vollständigen Betrieb der Smart Village App Backend-Logik:
+## 📄 Beispiel `.env`
 
-- Die definierten Container (z. B. Backend, Datenbank, Admin-UI) werden durch das `docker-compose.yml` automatisch gestartet und im laufenden Betrieb verwaltet.
-- Falls vereinbart, übernehmen wir zusätzlich die **Überwachung des Systems** (z. B. Verfügbarkeit, Logs, Auslastung) und stehen bei Fragen oder Problemen jederzeit zur Verfügung.
+```env
+RAILS_ENV=production
+RAILS_LOG_TO_STDOUT=true
+SVA_COMMUNITY=your_community_name
 
-Damit bleibt der technische Aufwand für den Betrieb auf Kundenseite minimal – bei gleichzeitig maximaler Kontrolle und Aktualität des Systems.
+EXPO_TOKEN=your_expo_push_token_here
+GITLAB_BOT_TOKEN=your_gitlab_access_token_here
+MEILI_MASTER_KEY=your_meili_master_key_here
 
-Alternative Setups sind nach Absprache möglich. 
+MYSQL_DATABASE=smart
+MYSQL_USER=smart
+MYSQL_PASSWORD=smart
+MYSQL_ROOT_PASSWORD=smart
 
+# Optional
+# REDIS_URL=redis://sva-redis-server:6379/0
+# HOSTNAME=server.your_community_name.smart-village.app
+```
 
+---
+
+## 📦 Beispiel `docker-compose.yml`
+
+```yaml
+version: "3.7"
+services:
+  app:
+    image: registry.gitlab.example.com/smart-village/app-mainserver:latest
+    environment:
+      RAILS_ENV: production
+      RAILS_LOG_TO_STDOUT: "1"
+      SVA_COMMUNITY: your_community_name
+    networks:
+      - backend
+    volumes:
+      - unicorn:/unicorn
+      - assets:/assets
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/health-check || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_DATABASE: smart
+      MYSQL_USER: smart
+      MYSQL_PASSWORD: smart
+      MYSQL_ROOT_PASSWORD: smart
+    volumes:
+      - db:/var/lib/mysql
+    networks:
+      - backend
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.12.7
+    environment:
+      MEILI_ENV: development
+      MEILI_MASTER_KEY: your_meili_master_key_here
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - meilisearch_data:/meili_data
+    networks:
+      - backend
+
+  cron_job:
+    image: registry.gitlab.example.com/smart-village/app-mainserver:latest
+    command: ["bin/start-cron.sh"]
+    environment:
+      RAILS_ENV: production
+      RAILS_LOG_TO_STDOUT: "1"
+      SVA_COMMUNITY: your_community_name
+    deploy:
+      replicas: 0
+      labels:
+        swarm.cronjob.enable: "true"
+        swarm.cronjob.schedule: "1 1 1 * * *"
+        swarm.cronjob.skip-running: "true"
+    networks:
+      - backend
+    volumes:
+      - unicorn:/unicorn
+      - assets:/assets
+
+  delayed_job:
+    image: registry.gitlab.example.com/smart-village/app-mainserver:latest
+    command: ["bin/delayed_job", "run"]
+    environment:
+      RAILS_ENV: production
+      RAILS_LOG_TO_STDOUT: "1"
+      SVA_COMMUNITY: your_community_name
+    deploy:
+      replicas: 1
+    networks:
+      - backend
+    volumes:
+      - unicorn:/unicorn
+      - assets:/assets
+
+networks:
+  backend:
+    driver: overlay
+
+volumes:
+  unicorn:
+  assets:
+  db:
+  meilisearch_data:
+```
+
+---
+
+## 🌐 Hinweise zur Erreichbarkeit (Traefik / Reverse Proxy)
+
+Ein Reverse Proxy wie **Traefik** wird benötigt, um Domains auf die Dienste weiterzuleiten:
+
+- Automatisches Routing (z. B. `admin.your_community_name.smart-village.app`)
+- SSL-Zertifikate über Let's Encrypt
+- Portweiterleitungen an die Container
+- Authentifizierungs- und IP-Schutz bei Bedarf
+
+**Hinweis:** Traefik läuft meist *außerhalb* der `docker-compose.yml`, z. B. als globaler Swarm-Dienst. Wichtig:
+
+- Dienste mit externem Zugang müssen im öffentlichen Netzwerk (z. B. `network-node-005`) sein.
+- Traefik-Labels korrekt setzen.
+- Ports 80 und 443 offen halten.
