@@ -62,6 +62,62 @@ Diese Anleitung beschreibt, wie die Smart Village App Backend-Logik mit Unterst�
 
 ---
 
+
+---
+
+## 🧩 Detaillierte Schritt-für-Schritt-Anleitung
+
+Hier noch einmal die Schritte im Detail mit Befehlen zur Ausführung auf dem Server:
+
+### Schritt 1: System vorbereiten
+
+```bash
+apt update && apt upgrade -y
+apt install -y git curl docker.io docker-compose-plugin
+
+systemctl enable docker
+systemctl start docker
+```
+
+### Schritt 2: Projektdateien übertragen
+
+Übertrage die `docker-compose.yml` und `.env`-Datei per SCP, rsync, Ansible oder anderen Tools auf den Server:
+
+```bash
+scp docker-compose.yml .env user@your-server:/opt/sva/
+```
+
+### Schritt 3: Umgebungsvariablen bearbeiten
+
+Bearbeite die `.env`-Datei mit den bereitgestellten Werten:
+
+```bash
+nano /opt/sva/.env
+```
+
+### Schritt 4: Dienste starten
+
+```bash
+cd /opt/sva
+docker compose up -d
+```
+
+### Schritt 5: Verfügbarkeit prüfen
+
+Du kannst prüfen, ob die Container laufen mit:
+
+```bash
+docker compose ps
+```
+
+und die Logs einsehen mit:
+
+```bash
+docker compose logs -f
+```
+
+---
+
 ## 🚀 Bereitstellung durch uns
 
 - Vorbereitete `docker-compose.yml`
