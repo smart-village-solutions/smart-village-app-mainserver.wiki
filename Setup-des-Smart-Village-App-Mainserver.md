@@ -270,3 +270,19 @@ Ein Reverse Proxy wie **Traefik** wird benötigt, um Domains auf die Dienste wei
 - Dienste mit externem Zugang müssen im öffentlichen Netzwerk (z. B. `network-node-005`) sein.
 - Traefik-Labels korrekt setzen.
 - Ports 80 und 443 offen halten.
+
+## 🔄 Hinweise zu Updates und Redeployments
+
+Wenn neue Versionen der App oder einzelner Services veröffentlicht werden, können Sie diese ganz einfach durch ein Pull der aktuellen Images und ein anschließendes Redeployment aktivieren:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Alternativ bieten wir auf Wunsch die Möglichkeit, bei Änderungen in unserer Registry automatisiert einen Webhook an Ihr System zu senden.
+
+Oder Sie richten einen automatisierten Dienst wie [Watchtower](https://containrrr.dev/watchtower/) ein, der regelmäßig unsere Registry überprüft und neue Images automatisch deployt.
+
+Bitte sprechen Sie uns an, um das gewünschte Update-Verfahren auf Ihre Infrastruktur abzustimmen.
+
