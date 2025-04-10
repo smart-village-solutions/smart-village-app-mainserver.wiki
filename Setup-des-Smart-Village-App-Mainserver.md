@@ -60,8 +60,6 @@ Diese Anleitung beschreibt, wie die Smart Village App Backend-Logik mit Unterst√
 7. **Fertig!**  
    Die App l√§uft und ist erreichbar.
 
----
-
 
 ---
 
